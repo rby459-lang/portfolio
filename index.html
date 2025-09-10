@@ -1,0 +1,333 @@
+<!--
+  index.html - Freelance Portfolio for Raju Mishra
+  Purpose: Single-file responsive portfolio highlighting 510(k) submissions, EU AI Act, EHDS Act, and global regulatory support.
+  Edit: Change contact details in the #contact-section and top meta tags.
+  Assets: /assets/profile.jpg, /assets/ventilator-case.pdf, /assets/raju_cv.pdf (placeholders)
+  Deployment: Upload to GitHub Pages / Netlify / Vercel. For form handling, connect to Formspree or Netlify Forms (instructions below).
+-->
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Raju Mishra — Medical Device Regulatory & QMS Consultant</title>
+  <meta name="description" content="510(k) submissions, EU AI Act & EHDS Act readiness, QMS and global regulatory support for medical device & digital health teams.">
+  <meta name="author" content="Raju Mishra">
+  <link rel="canonical" href="#">
+  <!-- Open Graph -->
+  <meta property="og:title" content="Raju Mishra — Medical Device Regulatory & QMS Consultant">
+  <meta property="og:description" content="510(k) submissions, EU AI Act & EHDS Act readiness, QMS and global regulatory support.">
+  <meta property="og:type" content="website">
+  <!-- Google font (optional) -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg:#ffffff; --surface:#f7fafc; --accent:#0b74de; --muted:#556173; --success:#0f9d58; --radius:12px; --maxw:1100px;
+    }
+    *{box-sizing:border-box}
+    body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,'Helvetica Neue',Arial;line-height:1.45;color:#0f1724;margin:0;background:var(--bg);}
+    .container{max-width:var(--maxw);margin:0 auto;padding:24px}
+    header{display:flex;align-items:center;justify-content:space-between;padding:12px 0}
+    .brand{display:flex;align-items:center;gap:12px}
+    .brand img{width:48px;height:48px;border-radius:50%;object-fit:cover}
+    nav a{margin-left:16px;color:var(--muted);text-decoration:none;font-weight:600}
+    /* Hero */
+    .hero{display:grid;grid-template-columns:1fr 320px;gap:28px;align-items:center;padding:36px 0}
+    .hero h1{font-size:clamp(22px,3.6vw,34px);margin:0 0 12px}
+    .hero p{margin:0 0 18px;color:var(--muted)}
+    .cta{display:flex;gap:12px}
+    .btn{background:var(--accent);color:#fff;padding:10px 16px;border-radius:10px;text-decoration:none;font-weight:600}
+    .btn.secondary{background:transparent;border:2px solid var(--accent);color:var(--accent)}
+    .profile{background:var(--surface);padding:18px;border-radius:14px;text-align:center}
+    .profile img{width:120px;height:120px;border-radius:50%;object-fit:cover;margin-bottom:12px}
+    .chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+    .chip{font-size:13px;padding:6px 10px;background:#eef6ff;border-radius:999px;color:var(--accent)}
+    /* Services */
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+    .card{background:var(--surface);padding:18px;border-radius:12px}
+    .card h3{margin:0 0 8px}
+    .card ul{margin:6px 0 0;padding-left:18px;color:var(--muted)}
+    /* Case studies */
+    .case{display:flex;gap:14px;align-items:flex-start}
+    .case .meta{min-width:120px;font-weight:600}
+    /* Process */
+    .steps{display:flex;gap:12px;overflow-x:auto;padding:12px 0}
+    .step{min-width:180px;background:#fff;border:1px solid #e9eef3;padding:12px;border-radius:10px}
+    /* Testimonials */
+    blockquote{background:linear-gradient(180deg,#fff,#fbfdff);padding:14px;border-left:4px solid #e6f2ff;border-radius:8px}
+    footer{margin-top:40px;padding-top:20px;border-top:1px solid #eef2f6;color:var(--muted)}
+    /* Contact form */
+    form{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    form .full{grid-column:1/-1}
+    input,select,textarea{padding:10px;border-radius:8px;border:1px solid #d6e0ea}
+    textarea{min-height:120px}
+    /* responsive */
+    @media (max-width:900px){.hero{grid-template-columns:1fr}.container{padding:18px}form{grid-template-columns:1fr}.profile{order:-1}}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand" aria-label="brand">
+        <img src="/assets/profile.jpg" alt="Raju Mishra profile">
+        <div>
+          <div style="font-weight:700">Raju Mishra</div>
+          <div style="font-size:13px;color:var(--muted)">Regulatory & QMS Professional</div>
+        </div>
+      </div>
+      <nav aria-label="main navigation">
+        <a href="#services">Services</a>
+        <a href="#cases">Case Studies</a>
+        <a href="#blog">Blog</a>
+        <a href="#contact">Contact</a>
+        <a href="/assets/raju_cv.pdf" download style="margin-left:16px;">Download CV</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="hero-heading">
+        <div>
+          <h1 id="hero-heading">Global Regulatory & Quality Expert — 510(k) submissions, EU AI Act & EHDS Act</h1>
+          <p>I help startups and manufacturers navigate complex regulatory pathways (US FDA 510(k), EU AI Act, EHDS Act, EU MDR), implement QMS (ISO 13485), and get products to market globally.</p>
+          <div class="cta" role="group" aria-label="primary actions">
+            <a href="#contact" class="btn">Request Proposal</a>
+            <a href="#cases" class="btn secondary">See Case Studies</a>
+          </div>
+
+          <div style="margin-top:18px;color:var(--muted);font-size:14px">Specialties: <strong>510(k) Strategy</strong> • <strong>EU AI Act Readiness</strong> • <strong>EHDS Act Preparation</strong> • Global Submissions</div>
+
+        </div>
+
+        <aside class="profile" aria-labelledby="profile-name">
+          <img src="/assets/profile.jpg" alt="Raju Mishra">
+          <div id="profile-name" style="font-weight:700">Raju Mishra</div>
+          <div style="font-size:13px;color:var(--muted)">10+ years — Medical Device Regulatory & QMS</div>
+          <div class="chips" style="margin-top:12px">
+            <span class="chip">510(k)</span>
+            <span class="chip">EU AI Act</span>
+            <span class="chip">EHDS Act</span>
+            <span class="chip">ISO 13485</span>
+          </div>
+          <div style="margin-top:12px">
+            <a class="btn" href="#contact" style="display:inline-block">Hire me</a>
+            <a class="btn secondary" href="https://wa.me/919876543210?text=Hi%20Raju%2C%20I%27m%20interested%20in%20your%20services" style="display:inline-block;margin-left:8px">WhatsApp</a>
+          </div>
+        </aside>
+      </section>
+
+      <section id="services" aria-labelledby="services-heading">
+        <h2 id="services-heading">Services</h2>
+        <p style="color:var(--muted)">Tailored engagements: hourly advisory, fixed-price submissions, or longer retainers for end-to-end compliance.</p>
+        <div class="grid" style="margin-top:12px">
+          <article class="card" aria-labelledby="s1">
+            <h3 id="s1">510(k) Submission Support</h3>
+            <p style="margin:0;color:var(--muted)">Strategy, predicate search, bench & clinical planning, and submission dossier support.</p>
+            <ul>
+              <li>Gap analysis and predicate identification</li>
+              <li>Testing strategy and performance reports</li>
+              <li>Complete 510(k) dossier preparation & FDA interaction support</li>
+            </ul>
+          </article>
+
+          <article class="card" aria-labelledby="s2">
+            <h3 id="s2">EU AI Act Compliance</h3>
+            <p style="margin:0;color:var(--muted)">Risk classification, documentation (conformity, transparency), and governance for AI-enabled medical devices.</p>
+            <ul>
+              <li>High-level risk & obligations mapping</li>
+              <li>Technical Documentation and Data Governance</li>
+              <li>Vendor & model lifecycle management</li>
+            </ul>
+          </article>
+
+          <article class="card" aria-labelledby="s3">
+            <h3 id="s3">EHDS Act Readiness</h3>
+            <p style="margin:0;color:var(--muted)">Health data handling, interoperability, and patient privacy for EU digital health products.</p>
+            <ul>
+              <li>Data flow mapping & lawful basis</li>
+              <li>Interoperability & metadata strategy</li>
+              <li>Policy, contract and technical controls</li>
+            </ul>
+          </article>
+
+          <article class="card" aria-labelledby="s4">
+            <h3 id="s4">Global Regulatory Strategy</h3>
+            <p style="margin:0;color:var(--muted)">US, EU, India and emerging markets submission planning and market entry sequencing.</p>
+            <ul>
+              <li>Country-specific pathway selection</li>
+              <li>Regulatory intelligence & timelines</li>
+              <li>Local representative & testing coordination</li>
+            </ul>
+          </article>
+
+        </div>
+      </section>
+
+      <section id="cases" aria-labelledby="cases-heading" style="margin-top:22px">
+        <h2 id="cases-heading">Selected Case Studies</h2>
+
+        <div class="card" style="margin-top:12px">
+          <div class="case">
+            <div class="meta">Project</div>
+            <div>
+              <div style="font-weight:700">Ventilator — 510(k) Clearance</div>
+              <div style="color:var(--muted)">Client: SME manufacturer | Role: Regulatory lead</div>
+              <p style="margin-top:8px">Challenge: New ventilator design required predicate search, performance testing strategy and complete 510(k) dossier on an accelerated timeline.</p>
+              <p><strong>Approach:</strong> Predicate identification, bench testing plan, clinical equivalence mapping, compiled device description and performance data, submission management and FDA Q-Sub interactions.</p>
+              <p><strong>Result:</strong> 510(k) clearance in 6 months; reduced requested additional information by proactive validation reports. <a href="/assets/ventilator-case.pdf" download>Download one‑pager</a></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:12px">
+          <div class="case">
+            <div class="meta">Project</div>
+            <div>
+              <div style="font-weight:700">AI-Enabled Diagnostic — EU AI Act Gap Analysis</div>
+              <div style="color:var(--muted)">Client: Digital health startup</div>
+              <p style="margin-top:8px">Challenge: Product using ML models for image analysis needed compliance with EU AI Act obligations and documentation to support CE marking.</p>
+              <p><strong>Approach:</strong> Model risk classification, technical documentation templates, transparency & human oversight controls, vendor assessment and documentation for high-risk AI systems.</p>
+              <p><strong>Result:</strong> Clear roadmap to compliance and aligned technical documentation for notified body review.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:12px">
+          <div class="case">
+            <div class="case">
+              <div class="meta">Project</div>
+              <div>
+                <div style="font-weight:700">Digital Health Platform — EHDS Act Preparation</div>
+                <div style="color:var(--muted)">Client: Pan-EU SaaS provider</div>
+                <p style="margin-top:8px">Challenge: Align platform data flows and interoperability to EHDS expectations and patient consent models.</p>
+                <p><strong>Approach:</strong> Data inventory, lawful basis mapping, metadata & interoperability plan, contracts and DPIA support.</p>
+                <p><strong>Result:</strong> EHDS readiness roadmap and contractual templates for data sharing with healthcare providers across 3 EU member states.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+      <section aria-labelledby="process-heading" style="margin-top:22px">
+        <h2 id="process-heading">My Process</h2>
+        <div class="steps" aria-hidden="false">
+          <div class="step"><strong>1. Discovery</strong><div style="color:var(--muted);font-size:13px">Understand product & risk</div></div>
+          <div class="step"><strong>2. Gap Analysis</strong><div style="color:var(--muted);font-size:13px">Regulatory & QMS gaps</div></div>
+          <div class="step"><strong>3. Implement</strong><div style="color:var(--muted);font-size:13px">Technical & quality fixes</div></div>
+          <div class="step"><strong>4. Submission</strong><div style="color:var(--muted);font-size:13px">Dossier prep & interactions</div></div>
+          <div class="step"><strong>5. Post-market</strong><div style="color:var(--muted);font-size:13px">Vigilance & lifecycle</div></div>
+        </div>
+      </section>
+
+      <section id="testimonials" style="margin-top:22px">
+        <h2>Testimonials</h2>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin-top:12px">
+          <blockquote>
+            "Raju led our 510(k) submission and handled FDA queries swiftly — excellent domain knowledge and clear guidance."<div style="margin-top:8px;font-weight:600">— Dr. A. Singh, CTO</div>
+          </blockquote>
+          <blockquote>
+            "Practical and hands-on for AI governance — helped us prepare documents aligned to EU AI Act obligations."<div style="margin-top:8px;font-weight:600">— Ms. L. Fernandez, CEO</div>
+          </blockquote>
+          <blockquote>
+            "Delivered an actionable EHDS readiness plan for our platform with clear next steps."<div style="margin-top:8px;font-weight:600">— Mr. P. Novak, Head of Product</div>
+          </blockquote>
+        </div>
+      </section>
+
+      <section id="blog" style="margin-top:22px">
+        <h2>Blog & Resources</h2>
+        <div style="display:grid;gap:10px">
+          <a href="#" style="text-decoration:none;color:inherit">
+            <div class="card"><strong>Mastering 510(k) Submissions</strong><p style="color:var(--muted);margin:6px 0 0">Step-by-step guide to predicate selection, testing strategy and common FDA questions.</p></div>
+          </a>
+          <a href="#" style="text-decoration:none;color:inherit">
+            <div class="card"><strong>EU AI Act & Medical Devices</strong><p style="color:var(--muted);margin:6px 0 0">How the EU AI Act impacts AI-enabled medical devices and practical compliance tasks.</p></div>
+          </a>
+          <a href="#" style="text-decoration:none;color:inherit">
+            <div class="card"><strong>EHDS Act Explained for Innovators</strong><p style="color:var(--muted);margin:6px 0 0">Data governance and interoperability basics for digital health companies targeting the EU.</p></div>
+          </a>
+        </div>
+      </section>
+
+      <section id="contact" style="margin-top:22px">
+        <h2>Contact & Hire</h2>
+        <p style="color:var(--muted)">Tell me about your project — I offer a free 20-minute consultation for qualified leads.</p>
+
+        <div class="card" style="margin-top:12px">
+          <form id="contact-form" onsubmit="return handleSubmit(event)">
+            <input name="name" placeholder="Your name" required aria-label="Name">
+            <input name="company" placeholder="Company (optional)" aria-label="Company">
+            <input name="email" type="email" placeholder="Email" required aria-label="Email">
+            <input name="phone" placeholder="Phone (optional)" aria-label="Phone">
+            <select name="budget" aria-label="Project budget">
+              <option value="">Estimated budget</option>
+              <option value="lt5k">&lt; $5k</option>
+              <option value="5k-20k">$5k–$20k</option>
+              <option value="20k+">$20k+</option>
+            </select>
+            <textarea name="message" placeholder="Brief project summary" required aria-label="Message"></textarea>
+            <label class="full" style="font-size:13px;color:var(--muted)"><input type="checkbox" name="consent" required> I consent to having my details stored for communication regarding this enquiry.</label>
+            <div class="full" style="display:flex;gap:10px;justify-content:flex-end">
+              <button type="submit" class="btn">Send message</button>
+              <a class="btn secondary" href="mailto:raju@example.com?subject=Regulatory%20Enquiry&body=Hi%20Raju,%0A%0AI%20have%20a%20project%20about...">Email</a>
+            </div>
+          </form>
+          <div id="form-res" role="status" aria-live="polite" style="margin-top:10px;color:var(--muted)"></div>
+        </div>
+
+        <div style="margin-top:12px;color:var(--muted);font-size:14px">Other ways to connect: <a href="https://wa.me/919876543210?text=Hi%20Raju%2C%20I%27m%20interested%20in%20your%20services">WhatsApp</a> • <a href="https://www.linkedin.com/in/raju-mishra">LinkedIn</a></div>
+      </section>
+
+    </main>
+
+    <footer>
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap">
+        <div style="font-size:14px">© <strong>Raju Mishra</strong> <span id="yr"></span></div>
+        <div style="font-size:13px;color:var(--muted)">Badges: 510(k) • EU AI Act • EHDS Act • ISO 13485 • FDA • EU MDR</div>
+      </div>
+      <div style="margin-top:10px;color:var(--muted);font-size:12px">Privacy • Cookie Policy • Terms</div>
+    </footer>
+  </div>
+
+  <script>
+    // Set year
+    document.getElementById('yr').textContent = new Date().getFullYear();
+
+    // Basic form handler: sends mailto or shows message. Replace with Formspree or Netlify forms for production.
+    function handleSubmit(e){
+      e.preventDefault();
+      const f = e.target;
+      const data = new FormData(f);
+      const name = data.get('name');
+      const email = data.get('email');
+      const message = data.get('message');
+      const budget = data.get('budget') || 'Not specified';
+
+      // Build email body
+      const subject = encodeURIComponent('Website enquiry from ' + name);
+      const body = encodeURIComponent('Name: '+name+'\nEmail: '+email+'\nBudget: '+budget+'\n\nMessage:\n'+message);
+
+      // Try to open default mail client
+      const mailto = `mailto:raju@example.com?subject=${subject}&body=${body}`;
+      // Fallback: show message and advise
+      window.location.href = mailto;
+      document.getElementById('form-res').textContent = 'If your mail client did not open, please email raju@example.com or use the WhatsApp link.';
+      f.reset();
+      return false;
+    }
+  </script>
+
+  <!-- Analytics placeholder (uncomment & replace with your snippet)
+  <script>
+    // Google Analytics / Plausible snippet here
+  </script>
+  -->
+
+  <!-- Form provider notes:
+    - Formspree: set form action to https://formspree.io/f/{your-id} and method="POST". Remove JS mailto handler.
+    - Netlify Forms: add data-netlify="true" and a hidden input name="form-name" value="contact". Remove JS mailto handler.
+  -->
+</body>
+</html>
